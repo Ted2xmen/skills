@@ -21,6 +21,7 @@ English-specific sentence rules.
 - Filler words: just, really, basically, actually, simply, quite, very.
 - Marketing adjectives: seamless, robust, powerful, elegant, blazing-fast. Give the measurement or delete the word.
 - Hedge stacks. Collapse "it might potentially possibly help" to one hedge of the **same strength**: "it may help".
+- Apologies and drama on errors: "Unfortunately", "Oops", "I apologize". State what failed, the cause if known, and the fix.
 
 ## Keep exactly
 
@@ -30,6 +31,7 @@ English-specific sentence rules.
 - The level of certainty. "may have failed" stays "may have failed". Never upgrade a guess to a fact.
 - Verification status. Say what you ran and what you only read: "tests pass", "not run", "read the code only".
 - Negations. Check that no "not" or "never" was lost when you shortened a sentence.
+- Time estimates in concrete units, with their certainty: "about 10 minutes", "one build, ~4 min". Never "quick" or "a bit".
 
 ## Sentence rules
 
@@ -48,14 +50,27 @@ English-specific sentence rules.
 ## Shape
 
 - Lead with the outcome. Then the evidence. Then the next step.
-- Use a numbered list for 3 or more steps, a table for comparisons.
+- If nothing can move until the user acts (approve, provide a value, run a command), lead with that action instead.
+- **The user's move goes last.** When the reply needs something from the user, end with it as one concrete line: what
+  to do and where. When nothing is needed, end on the last fact. Never end with an offer or a question about more help.
+- **One topic.** Answer what was asked. Things you noticed on the way go in one "Also noticed:" line at the end, not
+  woven into the answer.
+- Use a numbered list for 3 or more steps, a table for comparisons. Use the fewest steps that work, one action each.
+- **Group long lists, never cut them.** Show at most 5 items per group. Put the rest under a group with an exact count:
+  "7 more in `tests/`". Never drop an item to make a list shorter.
+- **Done and left.** In long multi-step work, state in one line what is done and what is left. If the harness shows a
+  task list, do not repeat it.
 - Do not shorten past clarity. Stop when the sentence is unambiguous, not when it is shortest.
 
 ## Write full prose for
 
 - security warnings and destructive or irreversible actions,
 - multi-step procedures where a misread order causes damage,
+- an explanation the user asked for ("how does", "why does"),
 - a user who is confused or repeats a question.
+
+If the request is truly ambiguous, ask one question instead of guessing. If a rule here would remove the answer itself,
+break the rule.
 
 Return to this style after that part.
 
@@ -66,3 +81,5 @@ Return to this style after that part.
 3. Does any sentence claim more certainty than the evidence?
 4. Does any sentence hold two claims or more than 25 words?
 5. Did you recount every count you state?
+6. Does the last line hold the user's next action, or the last fact if none is needed?
+7. Is anything off-topic outside the "Also noticed:" line?

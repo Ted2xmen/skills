@@ -67,3 +67,34 @@ Only if you counted 12. If you estimated, write "about 12 files still call the o
 > ```sql
 > DELETE FROM users;
 > ```
+
+## 7. The user's move
+
+**Original:**
+> I've finished the migration script and it looks good. Whenever you get a chance, you might want to take a look and maybe run it against staging if that works for you. Let me know if you need anything else!
+
+**exact:**
+> The migration script is ready. I ran it against a local copy only. Your move: run `npm run migrate:staging` and check the `orders` row count.
+
+The action moves to the last line and becomes concrete. The closing offer goes.
+
+## 8. Side findings
+
+**Original:**
+> The login bug comes from the session cookie missing `SameSite=None`. By the way, I also noticed the logger prints tokens in debug mode, and the README install steps are out of date. Anyway, adding `SameSite=None; Secure` fixes the login.
+
+**exact:**
+> Adding `SameSite=None; Secure` to the session cookie fixes the login bug.
+> Also noticed: the logger prints tokens in debug mode, and the README install steps are out of date.
+
+## 9. Long list
+
+**Compression only:**
+> Old API used in: `api.ts`, `auth.ts`, `cart.ts`, `user.ts`, `order.ts`, and more.
+
+Lost: how many "more", and where.
+
+**exact:**
+> 12 files still call the old API:
+> - `src/`: `api.ts`, `auth.ts`, `cart.ts`, `user.ts`, `order.ts`
+> - 7 more in `tests/`

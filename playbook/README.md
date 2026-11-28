@@ -1,6 +1,6 @@
 # playbook
 
-Four Claude Code skills that write down a working method, so an agent follows the same steps
+Five Claude Code skills that write down a working method, so an agent follows the same steps
 every time.
 
 | Skill | When it loads | What it covers |
@@ -8,9 +8,10 @@ every time.
 | `fable-playbook` | At the start of any multi-step task | Pin down the deliverable, decide whether to ask or start, do the riskiest piece first, verify by running and tracing, report the result and the gaps. |
 | `debug` | When something is broken: a bug, an error, a crash, a failing test | Reproduce, isolate, one hypothesis, fix the cause, confirm. Ends with a short pre-commit check that hands the diff to `vet` when it is installed. |
 | `delegation-brief` | When handing work to a subagent or another model, and when taking it back | When to delegate, a brief template (goal, context, scope, constraints, done when, return, if stuck), and how to check the result before accepting it. |
+| `orchestration` | Before spawning or coordinating several agents in a session | A phase loop, routing tasks to models by tier, spawn discipline, reviewing every worker's diff, the pre-commit gate with a scope scan, commit and worktree approval, stopping vs reusing agents, collision handoff. Builds on `delegation-brief` and hands commit checks to `vet`. |
 | `prd-guide` | When planning a new product, SaaS or major feature | What to find out first, a 13-section PRD structure with the SaaS basics (accounts, plans, billing, data), rules for testable requirements, and a final checklist. |
 
-All four are plain instructions: no scripts, no hooks, any language and any repo.
+All five are plain instructions: no scripts, no hooks, any language and any repo.
 
 ## Install
 
@@ -28,6 +29,7 @@ git clone https://github.com/Ted2xmen/skills
 cp -R skills/playbook/skills/fable-playbook ~/.claude/skills/
 cp -R skills/playbook/skills/debug ~/.claude/skills/
 cp -R skills/playbook/skills/delegation-brief ~/.claude/skills/
+cp -R skills/playbook/skills/orchestration ~/.claude/skills/
 cp -R skills/playbook/skills/prd-guide ~/.claude/skills/
 ```
 
@@ -39,6 +41,7 @@ The skills load on their own when the task matches. To ask for one directly:
 use the fable playbook for this
 debug this failing test
 write a delegation brief for this task
+orchestrate this with an agent team
 write a PRD for this product idea
 ```
 
