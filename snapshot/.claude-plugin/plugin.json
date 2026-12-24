@@ -1,7 +1,7 @@
 {
   "name": "snapshot",
-  "version": "0.1.0",
-  "description": "Write and sync SNAPSHOT.md: a code-verified picture of what a codebase does right now",
+  "version": "0.2.0",
+  "description": "Write and sync SNAPSHOT.md: a code-verified picture of what a codebase does right now. Plus an on-demand CODEMAP.md, a map of files and exports",
   "author": { "name": "Ted2xmen" },
   "repository": "https://github.com/Ted2xmen/skills",
   "license": "MIT"

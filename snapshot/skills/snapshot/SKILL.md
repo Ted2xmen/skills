@@ -227,7 +227,7 @@ The script is in the `scripts/` folder next to this file, not in the project. Ru
 it by its full path:
 
 ```bash
-node <this skill's folder>/scripts/code-index.js [project-root] [--constants] [--exports] [--only a,b] [--tagged] [--file SNAPSHOT.md] [--map CODEMAP.md]
+node <this skill's folder>/scripts/code-index.js [project-root] [--constants] [--exports] [--only a,b] [--tagged] [--file SNAPSHOT.md] [--map CODEMAP.md] [--force]
 ```
 
 - With no `--constants` or `--exports` flag, it fills every block whose markers exist. A file without markers is not written.

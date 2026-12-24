@@ -5,7 +5,7 @@ Claude Code plugins: skills and output styles for everyday agent work.
 | Plugin | Type | What it does |
 |---|---|---|
 | [exact](exact/) | output style | Short replies that keep every number, condition, caveat and verification status. Two styles: **Exact** and **Exact Dense**. |
-| [snapshot](snapshot/) | skill | Writes and syncs `SNAPSHOT.md`, a code-verified picture of what a product does right now, with an optional script that indexes constants and exports. |
+| [snapshot](snapshot/) | skills | Writes and syncs `SNAPSHOT.md`, a code-verified picture of what a product does right now, with an optional script that indexes constants and exports. **codemap** makes `CODEMAP.md`, a map of files and exports, only when you ask. |
 | [dive](dive/) | skills + hook | Read-only code inspection: **vet** checks the staged diff before every commit (a hook asks for it), **audit** gives a milestone a Go / No-go verdict, **dive** reviews any scope through a lens (correctness, simplify, or a topic like analytics or i18n). |
 | [playbook](playbook/) | skills | Working methods for agents: **fable-playbook** plans, breaks down and verifies any multi-step task, **debug** is a reproduce, isolate, fix and confirm flow for bugs, **delegation-brief** is a template for handing work to subagents and checking what comes back, **orchestration** runs a team of agents over a session, **prd-guide** structures a PRD for a new product or SaaS. |
 | [handoff](handoff/) | skill + hooks | Carries work across sessions: asks for a written handoff when the context gets large, and loads the last handoff when the next session starts. |
@@ -54,7 +54,7 @@ Skills load on their own when a task matches. You can also ask for one:
 | Plugin | Try |
 |---|---|
 | exact | `/output-style Exact` |
-| snapshot | "take a snapshot", "sync the snapshot" |
+| snapshot | "take a snapshot", "sync the snapshot", "update the codemap" |
 | dive | "vet this", "audit the last 5 commits", "what can I delete in the sync module" |
 | playbook | "use the fable playbook for this", "debug this failing test", "write a delegation brief", "orchestrate this with an agent team", "write a PRD for this idea" |
 | handoff | "write a handoff", "continue from the last handoff" |
