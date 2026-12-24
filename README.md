@@ -8,6 +8,7 @@ Claude Code plugins: skills and output styles for everyday agent work.
 | [snapshot](snapshot/) | skill | Writes and syncs `SNAPSHOT.md`, a code-verified picture of what a product does right now, with an optional script that indexes constants and exports. |
 | [dive](dive/) | skills + hook | Read-only code inspection: **vet** checks the staged diff before every commit (a hook asks for it), **audit** gives a milestone a Go / No-go verdict, **dive** reviews any scope through a lens (correctness, simplify, or a topic like analytics or i18n). |
 | [playbook](playbook/) | skills | Working methods for agents: **fable-playbook** plans, breaks down and verifies any multi-step task, **debug** is a reproduce, isolate, fix and confirm flow for bugs, **delegation-brief** is a template for handing work to subagents and checking what comes back, **orchestration** runs a team of agents over a session, **prd-guide** structures a PRD for a new product or SaaS. |
+| [handoff](handoff/) | skill + hooks | Carries work across sessions: asks for a written handoff when the context gets large, and loads the last handoff when the next session starts. |
 
 ## Install
 
@@ -24,6 +25,7 @@ claude plugin install exact@ted2xmen-skills
 claude plugin install snapshot@ted2xmen-skills
 claude plugin install dive@ted2xmen-skills
 claude plugin install playbook@ted2xmen-skills
+claude plugin install handoff@ted2xmen-skills
 ```
 
 Update later with `claude plugin update`.
@@ -34,6 +36,7 @@ Each plugin's README also shows how to install it by copying files, without the 
 
 - Claude Code with plugin support. See [installing plugins](https://code.claude.com/docs/en/plugins/install).
 - `dive`: the commit gate needs `bash`, `git` and `jq`. Without `jq` the gate lets every commit through.
+- `handoff`: the hooks need `bash` and `jq`. Without `jq` they do nothing.
 - `snapshot`: the optional code index needs `node`, and `typescript` installed in the project it scans.
 
 The scripts make no network calls and need no API key.
@@ -48,6 +51,7 @@ Skills load on their own when a task matches. You can also ask for one:
 | snapshot | "take a snapshot", "sync the snapshot" |
 | dive | "vet this", "audit the last 5 commits", "what can I delete in the sync module" |
 | playbook | "use the fable playbook for this", "debug this failing test", "write a delegation brief", "orchestrate this with an agent team", "write a PRD for this idea" |
+| handoff | "write a handoff", "continue from the last handoff" |
 
 ## Layout
 
