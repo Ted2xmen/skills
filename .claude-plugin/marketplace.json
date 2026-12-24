@@ -28,6 +28,10 @@
     {
       "name": "collision",
       "source": "./collision"
+    },
+    {
+      "name": "i18n",
+      "source": "./i18n"
     }
   ]
 }

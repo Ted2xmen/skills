@@ -10,6 +10,7 @@ Claude Code plugins: skills and output styles for everyday agent work.
 | [playbook](playbook/) | skills | Working methods for agents: **fable-playbook** plans, breaks down and verifies any multi-step task, **debug** is a reproduce, isolate, fix and confirm flow for bugs, **delegation-brief** is a template for handing work to subagents and checking what comes back, **orchestration** runs a team of agents over a session, **prd-guide** structures a PRD for a new product or SaaS. |
 | [handoff](handoff/) | skill + hooks | Carries work across sessions: asks for a written handoff when the context gets large, and loads the last handoff when the next session starts. |
 | [collision](collision/) | hooks | For several sessions in one checkout: tells an agent when another session edited the file it is reading, and stops one edit made on a copy that predates the other session's change. |
+| [i18n](i18n/) | skill + hook + scripts | Mechanical checks for JSON translations: compares an edited locale file with the source language, and lists missing, unused and untranslated keys. |
 
 ## Install
 
@@ -28,6 +29,7 @@ claude plugin install dive@ted2xmen-skills
 claude plugin install playbook@ted2xmen-skills
 claude plugin install handoff@ted2xmen-skills
 claude plugin install collision@ted2xmen-skills
+claude plugin install i18n@ted2xmen-skills
 ```
 
 Update later with `claude plugin update`.
@@ -40,6 +42,7 @@ Each plugin's README also shows how to install it by copying files, without the 
 - `dive`: the commit gate needs `bash`, `git` and `jq`. Without `jq` the gate lets every commit through.
 - `handoff`: the hooks need `bash` and `jq`. Without `jq` they do nothing.
 - `collision`: the hooks need `bash` and `jq`. Without `jq` they do nothing.
+- `i18n`: the scripts need `node` 18 or newer. Without `node` the hook does nothing.
 - `snapshot`: the optional code index needs `node`, and `typescript` installed in the project it scans.
 
 The scripts make no network calls and need no API key.
@@ -56,6 +59,7 @@ Skills load on their own when a task matches. You can also ask for one:
 | playbook | "use the fable playbook for this", "debug this failing test", "write a delegation brief", "orchestrate this with an agent team", "write a PRD for this idea" |
 | handoff | "write a handoff", "continue from the last handoff" |
 | collision | nothing to ask: it works when two sessions touch the same file |
+| i18n | "audit the translations", "which keys are missing in German" |
 
 ## Layout
 

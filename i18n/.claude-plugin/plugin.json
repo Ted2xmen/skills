@@ -1,0 +1,8 @@
+{
+  "name": "i18n",
+  "version": "0.1.0",
+  "description": "Mechanical checks for JSON translations: a hook compares an edited locale file with the source language, and an audit lists missing, unused and untranslated keys. No model, no network",
+  "author": { "name": "Ted2xmen" },
+  "repository": "https://github.com/Ted2xmen/skills",
+  "license": "MIT"
+}
