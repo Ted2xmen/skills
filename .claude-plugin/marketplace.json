@@ -24,6 +24,10 @@
     {
       "name": "handoff",
       "source": "./handoff"
+    },
+    {
+      "name": "collision",
+      "source": "./collision"
     }
   ]
 }

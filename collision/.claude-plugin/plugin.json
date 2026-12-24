@@ -1,0 +1,8 @@
+{
+  "name": "collision",
+  "version": "0.1.0",
+  "description": "For several Claude Code sessions in one checkout: tells an agent when another session edited the file it is reading, and stops one edit made on a copy that predates the other session's change",
+  "author": { "name": "Ted2xmen" },
+  "repository": "https://github.com/Ted2xmen/skills",
+  "license": "MIT"
+}
